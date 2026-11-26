@@ -713,16 +713,23 @@ async function pull(){
 // ---- Daily LME copper: a scheduled task writes the latest LME cash settlement price to row 2 of a public Google Sheet.
 // Columns: A settlement date | B USD/t | C updated at (UTC, ISO) | D source. The page reads it on load and every 30 minutes.
 // The sheet price is used only when it is newer than the last admin entry, so a price typed in Setting still wins until the next daily update.
-var CU_SHEET="https://docs.google.com/spreadsheets/d/1GS_GNYuOh2VbNdRudF8SbF31P4mUTQsJd4SyZ0Kb4B4/gviz/tq?tqx=out:csv&sheet=LME&range=A2:D2&headers=0",cuBusy=false,cuT=0;
+var CU_SHEET="https://docs.google.com/spreadsheets/d/1GS_GNYuOh2VbNdRudF8SbF31P4mUTQsJd4SyZ0Kb4B4/gviz/tq?tqx=out:csv&sheet=LME&range=A2:J2&headers=0",cuBusy=false,cuT=0;
+// Daily change: row 2 also holds F previous settlement date | G previous LME USD/t (kept by the LME task) and
+// H close date | I gold close | J silver close (USD/oz, written each New York close at 17:30 NY by a scheduled task).
+var DAY={g:0,s:0,l:0,lp:0,lpD:"",cD:""};
+function dayChg(v,ref,last){if(ref>0&&v>0)return '<span title="Daily change vs previous close">'+chg(v,ref)+'</span>';return last>0?'<span title="Change since the last update">'+chg(v,last)+'</span>':"&nbsp;"}
+function cuRef(){return DAY.l>0&&C.lme!==DAY.l?DAY.l:DAY.lp}
 function csvRow(t){var line=String(t).split(/\r?\n/)[0]||"",out=[],m,re=/"((?:[^"]|"")*)"/g;while((m=re.exec(line)))out.push(m[1].replace(/""/g,'"'));return out}
 function pullCu(){
-  if(cuBusy||C.liveCu)return;cuBusy=true;
+  if(cuBusy)return;cuBusy=true;
   var a=new AbortController(),tmo=setTimeout(function(){a.abort()},TMO);
   fetch(CU_SHEET,{cache:"no-store",signal:a.signal}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){
     var c=csvRow(t),px=parseFloat(String(c[1]||"").replace(/,/g,"")),ut=Date.parse(c[2]||""),dt=c[0]||"";
     if(!(px>0)||!isFinite(ut)||ut>Date.now()+3e5)throw new Error("bad sheet row");
     cuT=Date.now();
-    if(ut<=(C.luT||0))return;
+    var nm=function(x){var v=parseFloat(String(x||"").replace(/,/g,""));return v>0?v:0};
+    DAY={g:nm(c[8]),s:nm(c[9]),l:px,lp:nm(c[6]),lpD:c[5]||"",cD:c[7]||""};
+    if(C.liveCu||ut<=(C.luT||0)){render();return}
     if(px!==C.lme)prev.lme=C.lme;
     C.lme=px;C.luT=ut;C.luBy="auto (LME "+dt+")";
     var el=$("a_l");if(el)el.value=C.lme;
@@ -857,13 +864,13 @@ function one(t,u,v,img){return '<div class="card'+(img?' pic':'')+'">'+(img?'<sp
 // Spot ticks seen on this device (24 hours) for the small sparklines.
 var TK={g:[],s:[],l:[]};try{var _t=JSON.parse(localStorage.getItem("bd_tk")||"{}");["g","s","l"].forEach(function(k){if(Array.isArray(_t[k]))TK[k]=_t[k]})}catch(e){}
 // THB product prices recorded on this device for the chart: every 5 minutes for 2 days, then one per hour for 31 days.
-var PH=ls("bd_ph")||{g:[],s:[],c:[]};
+var PH=ls("bd_ph")||{g:[],s:[],p:[]};
 function tick(){
   var now=Date.now(),ch=false;
   [["g",C.gold],["s",C.silver],["l",C.lme]].forEach(function(p){var a=(TK[p[0]]||[]).filter(function(x){return now-x[0]<864e5}),last=a[a.length-1];if(!(p[1]>0))return;if(!last||last[1]!==p[1]||now-last[0]>3e5){a.push([now,p[1]]);ch=true}TK[p[0]]=a.slice(-120)});
   if(ch){try{localStorage.setItem("bd_tk",JSON.stringify(TK))}catch(e){}}
   if(!feedOk())return;var p=P();if(p.err)return;var ph=false;
-  [["g",p.g99.o],["s",p.s99.b],["c",p.cu]].forEach(function(q){
+  [["g",p.g99.o],["s",p.s99.b],["p",p.cg[0]]].forEach(function(q){
     var a=PH[q[0]]||[],last=a[a.length-1];if(!(q[1]>0))return;
     if(!last||now-last[0]>=3e5){a.push([now,q[1]]);ph=true}
     // thin out: older than 2 days → keep one per hour
@@ -882,7 +889,7 @@ function spot(c,n,v,u,ch){return '<div class="spot '+c+'"><div class="n">'+n+'</
 
 // ---- Price chart
 var CR=1; // days shown
-var CHM={gold:["g","Gold 99.99% offer","THB/kg","#f3c34f",2],silver:["s","Silver 99.99% bar bid","THB/kg","#cfd8ea",2],copper:["c","Copper flat (LME)","THB/kg","#f28c4e",0]};
+var CHM={gold:["g","Gold 99.99% offer","THB/kg","#f3c34f",2],silver:["s","Silver 99.99% bar bid","THB/kg","#cfd8ea",2],copper:["p","ทองแดงปอก","THB/kg","#f28c4e",0]};
 function chart(){
   var m=CHM[HT],now=Date.now(),a=(PH[m[0]]||[]).filter(function(x){return now-x[0]<=CR*864e5});
   var h='<div class="card chartc"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="t" style="font-size:15px">'+m[1]+'</div><div class="pg">'+m[2]+' · recorded on this device</div></div><div class="seg">'+[1,7,30].map(function(d){return '<button data-cr="'+d+'"'+(d===CR?' aria-pressed="true"':'')+'>'+(d===1?"1D":d+"D")+'</button>'}).join("")+'</div></div>';
@@ -926,13 +933,13 @@ function calcPaint(){
 function home(){
   var p=P();
   tick();
-  var h='<div class="spots">'+spotH("g","mic-g","Gold","(XAU/USD)",f(C.gold,2),"USD / troy oz",chg(C.gold,prev.gold),spark("g","#f3c34f"))+spotH("s","mic-s","Silver","(XAG/USD)",f(C.silver,2),"USD / troy oz",chg(C.silver,prev.silver),spark("s","#cfd8ea"))+spotH("c","mic-c","Copper","("+(C.liveCu?"COMEX":"LME")+")",f(C.lme,2),"USD / ton",chg(C.lme,prev.lme),spark("l","#f28c4e"))+spotH("f","mic-f","Exchange rate","",f(C.fx,4),"USD / THB",'<span class="pg" style="color:#c8d6f3">'+fxTxt()+'</span>',"",'<span class="temple" aria-hidden="true"></span>')+'</div>'+
+  var h='<div class="spots">'+spotH("g","mic-g","Gold","(XAU/USD)",f(C.gold,2),"USD / troy oz",dayChg(C.gold,DAY.g,prev.gold),spark("g","#f3c34f"))+spotH("s","mic-s","Silver","(XAG/USD)",f(C.silver,2),"USD / troy oz",dayChg(C.silver,DAY.s,prev.silver),spark("s","#cfd8ea"))+spotH("c","mic-c","Copper","("+(C.liveCu?"COMEX":"LME")+")",f(C.lme,2),"USD / ton",(C.liveCu?"&nbsp;":dayChg(C.lme,cuRef())),spark("l","#f28c4e"))+spotH("f","mic-f","Exchange rate","",f(C.fx,4),"USD / THB",'<span class="pg" style="color:#c8d6f3">'+fxTxt()+'</span>',"",'<span class="temple" aria-hidden="true"></span>')+'</div>'+
   '<div class="fx"><span>'+(C.liveCu?'Copper: COMEX HG futures (Gold-API)':'Copper: LME cash settlement · '+luTxt()+(luOk()?'':' · expired, copper orders paused'))+'</span><span'+(demoOn()?'':' hidden')+'>Next update in <b id="cd">'+left+'</b>s</span></div>'+
   (feedOk()||!LIVE.t?'':'<div class="warn">'+gateMsg()+' Prices shown are the last good readings.</div>')+
   '<div class="tabs" style="margin-top:16px"><button data-h="gold">'+bars("#ffe08a","#e0a92e","#a8741a")+'Gold</button><button data-h="silver">'+bars("#f2f5fb","#b9c3d6","#7f8aa0")+'Silver</button><button data-h="copper">'+bars("#ffc29a","#e07a3e","#a14d22")+'Copper</button></div>';
   if(HT==="gold")h+=bb("Gold 99.99%","THB / kg",p.g99,"","gold_kg")+bb("Gold 96.5% แท่ง","THB / gold baht · 99.99% ÷ 65.6 × 96.5%",p.bar,"","gold_baht")+bb("Gold 96.5% รูปพรรณ","THB / gold baht",p.orn,"","gold_orn");
   else if(HT==="silver")h+=bb("Silver 99.99% แท่ง (bar)","THB / kg · offer includes "+C.vat+"% VAT",p.s99,"","silver_kg")+one("Silver 99.99% เม็ด (grains)","THB / kg",p.sgr.o,"silver_grain")+one("Silver 92.5%","THB / kg",p.s925.o,"silver_925")+'<p class="foot">Silver bar: รับซื้อ (bid) excludes VAT, ขายออก (offer) includes '+C.vat+'% VAT.</p>';
-  else{h+='<div class="card"><div class="t">'+(C.liveCu?'COMEX':'LME')+' Copper Price (Flat)</div><div class="big">'+f(p.cu,0)+' <span class="pg">THB/kg</span></div></div><div class="list">';
+  else{h+='<div class="list">';
     GR.forEach(function(n,i){h+='<div class="row"><span>'+n+'</span><b>'+f(cPx(i),0)+' <span class="pg">THB/kg</span></b></div>'});h+='</div>'}
   h+=chart();
   var keep=document.activeElement&&document.activeElement.id;
