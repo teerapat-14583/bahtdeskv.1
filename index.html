@@ -899,6 +899,7 @@ function spot(c,n,v,u,ch){return '<div class="spot '+c+'"><div class="n">'+n+'</
 
 // ---- Price chart
 var CR=1; // days shown
+var SHOW_CHART=false; // true = show the price history chart under the Gold, Silver and Copper lists
 var CHM={gold:["g","Gold 99.99% offer","THB/kg","#f3c34f",2],silver:["s","Silver 99.99% bar bid","THB/kg","#cfd8ea",2],copper:["p","ทองแดงปอก","THB/kg","#f28c4e",0]};
 function chart(){
   var m=CHM[HT],now=Date.now(),a=(PH[m[0]]||[]).filter(function(x){return now-x[0]<=CR*864e5});
@@ -951,7 +952,7 @@ function home(){
   else if(HT==="silver")h+=bb("Silver 99.99% แท่ง (bar)","THB / kg · offer includes "+C.vat+"% VAT",p.s99,"","silver_kg")+bb("Silver 99.99% เม็ด (grains)","THB / kg",p.sgr,"","silver_grain")+bb("Silver 92.5%","THB / kg",p.s925,"","silver_925")+'<p class="foot">Silver bar: รับซื้อ (bid) excludes VAT, ขายออก (offer) includes '+C.vat+'% VAT.</p>';
   else{h+='<div class="list">';
     GR.forEach(function(n,i){h+='<div class="row"><span>'+n+'</span><b>'+f(cPx(i),0)+' <span class="pg">THB/kg</span></b></div>'});h+='</div>'}
-  h+=chart();
+  if(SHOW_CHART)h+=chart();
   var keep=document.activeElement&&document.activeElement.id;
   h+=calcBox();
   h+=regCard()+reqCard();
