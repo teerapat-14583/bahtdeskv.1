@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" style="color-scheme: dark;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Baht Desk · เฮียอ้วนรวย โลหะกิจ</title>
+<title>BAHT Desk · เฮียอ้วนรวย โลหะกิจ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;display=swap">
 <style>
 :root{--bg:#f6f9fd;--surf:#fff;--ink:#0b1f3a;--mut:#6b7a90;--line:#e3eaf3;--gold:#1d5bd8;--goldbg:#fff;--silv:#1d5bd8;--silvbg:#fff;--up:#0f8a5f;--dn:#d0392b;--cubg:#fff;--cu:#1d5bd8;--fxbg:#fff;--fxc:#1d5bd8;--bidbg:#f5f8fe;--askbg:#f5f8fe;--acc:#1d5bd8;--onacc:#fff;--tint:#eef4ff;
@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(
 input:focus,select:focus{border-color:var(--acc)}
 </style>
 <style>
-/* Baht Desk theme: dark navy and glowing blue, matching the เฮียอ้วนรวย mockup */
+/* BAHT Desk theme: dark navy and glowing blue, matching the เฮียอ้วนรวย mockup */
 :root:root{--bg:#040b20;--surf:#0c1a3d;--ink:#eef3ff;--mut:#8fa3c8;--line:rgba(86,140,255,.26);--gold:#f3c34f;--goldbg:rgba(243,195,79,.14);--silv:#cfd8ea;--silvbg:rgba(207,216,234,.12);--cu:#f28c4e;--cubg:rgba(242,140,78,.14);--fxc:#cfe0ff;--fxbg:rgba(47,123,255,.14);--up:#33d68f;--dn:#ff6262;--bidbg:#2a1a0f;--askbg:#0b2a21;--acc:#2f7bff;--onacc:#fff;--tint:rgba(47,123,255,.14);color-scheme:dark}
 html{background:#040b20}
 body{font-family:"IBM Plex Sans","IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);min-height:100vh;
@@ -252,7 +252,7 @@ body.gated .nav{display:none}
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
 <div class="app">
-<header><div class="hero" aria-hidden="true"></div><div class="brand"><span class="logo" role="img" aria-label="Baht Desk"></span><div><h1>Baht Desk</h1><small>powered by เฮียอ้วนรวย โลหะกิจ</small></div></div><div class="live"><span class="dot" id="dot"></span><span id="stamp">Connecting…</span></div></header>
+<header><div class="hero" aria-hidden="true"></div><div class="brand"><span class="logo" role="img" aria-label="BAHT Desk"></span><div><h1>BAHT Desk</h1><small>powered by เฮียอ้วนรวย โลหะกิจ</small></div></div><div class="live"><span class="dot" id="dot"></span><span id="stamp">Connecting…</span></div></header>
 <section id="p_home" data-d=""></section>
 <section id="p_trade" data-d="" hidden=""></section>
 <section id="p_orders" data-d="" hidden=""></section>
@@ -565,7 +565,7 @@ var D={fx:33.7569,gold:3996.9,silver:54.05,lme:14336.95,gBid:3.5,gAsk:1.5,gAdd:1
   stock:{},        // opening stock in kg per product key
   co:{name:"เฮียอ้วนรวย โลหะกิจ",taxId:"",addr:"",branch:"สำนักงานใหญ่",phone:""},
   sb:{url:"",key:""},
-  liffId:"",       // LIFF app of the LINE Login channel "Baht Desk": opens Baht Desk inside LINE
+  liffId:"",       // LIFF app of the LINE Login channel "BAHT Desk": opens BAHT Desk inside LINE
   audit:[]};
 for(var k in D)if(C[k]==null)C[k]=D[k];
 C.prem=cuChain(C.cuRel);
@@ -585,7 +585,7 @@ function uid(p){return p+"-"+Date.now().toString(36).toUpperCase()+Math.random()
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 
 // ---- LINE price card (เฮียอ้วนรวย OA): the bot uses the same pricing rules and live feeds as this page.
-// "Save and publish" also sends these settings to the bot, so the LINE card always matches Baht Desk.
+// "Save and publish" also sends these settings to the bot, so the LINE card always matches BAHT Desk.
 // The bot's token is kept only in this browser (never in the page), so only the admin's device can send.
 var LINE_BOT="https://script.google.com/macros/s/AKfycbwh2xeBHllVcYtfSiWi6KBLWzxEzKb8Ba_kvDpqHl2HyDkuaQqITkoLWmS-SxACVS1jTA/exec";
 function lineTok(){try{return localStorage.getItem("hkLineToken")||""}catch(e){return ""}}
@@ -904,7 +904,7 @@ var CHM={gold:["g","Gold 99.99% offer","THB/kg","#f3c34f",2],silver:["s","Silver
 function chart(){
   var m=CHM[HT],now=Date.now(),a=(PH[m[0]]||[]).filter(function(x){return now-x[0]<=CR*864e5});
   var h='<div class="card chartc"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="t" style="font-size:15px">'+m[1]+'</div><div class="pg">'+m[2]+' · recorded on this device</div></div><div class="seg">'+[1,7,30].map(function(d){return '<button data-cr="'+d+'"'+(d===CR?' aria-pressed="true"':'')+'>'+(d===1?"1D":d+"D")+'</button>'}).join("")+'</div></div>';
-  if(a.length<2)return h+'<div class="pg" style="padding:26px 0;text-align:center">The chart fills in as this device records prices (every 5 minutes while Baht Desk is open).</div></div>';
+  if(a.length<2)return h+'<div class="pg" style="padding:26px 0;text-align:center">The chart fills in as this device records prices (every 5 minutes while BAHT Desk is open).</div></div>';
   var v=a.map(function(x){return x[1]}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),r=mx-mn||1,W=320,H=120,t0=a[0][0],t1=a[a.length-1][0],tr=t1-t0||1;
   var pts=a.map(function(x){return ((x[0]-t0)/tr*W).toFixed(1)+","+(H-6-(x[1]-mn)/r*(H-18)).toFixed(1)}).join(" ");
   var d0=v[0],d1=v[v.length-1];
@@ -1152,7 +1152,7 @@ function custPage(){
   h+='<div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:10px"><input id="cq" type="search" placeholder="Search name, phone, ID" value="'+esc(CQ)+'"><button class="pri ghost" id="rglink" title="Copy the registration link">Copy link</button><button class="pri" data-reg="open">Register</button></div><div class="pg" id="rglm" style="margin:-4px 0 8px"></div>';
   if(n.pending&&lvl()>=2&&CF!=="pending")h+='<div class="warn" style="margin:0 0 10px">'+n.pending+' registration'+(n.pending>1?'s are':' is')+' waiting for your approval.</div>';
   if(!SB.on())h+='<div class="warn" style="margin:0 0 10px">This device is not connected to the shared book, so new registrations from clients do not show here. An admin connects it once in Desk → Shared book.</div>';
-  if(!L.length)return h+'<div class="card pg">'+(items.length?"Nothing matches.":"No customers yet. Clients register themselves from Baht Desk Home or the registration link.")+'</div>';
+  if(!L.length)return h+'<div class="card pg">'+(items.length?"Nothing matches.":"No customers yet. Clients register themselves from BAHT Desk Home or the registration link.")+'</div>';
   var st=custStats();
   h+='<div class="list">'+L.map(function(x){var o=x.o;
     if(x.t==="r")return '<button class="orow" data-reqv="'+esc(o.id)+'"><span><b>'+esc(o.name)+'</b>'+(o.company?'<span class="pg"> · '+esc(o.company)+'</span>':'')+'<div class="pg">'+[o.username?"@"+esc(o.username):"",esc(o.phone||""),"Registered "+stamp(o.ts)].filter(Boolean).join(" · ")+'</div></span><span style="text-align:right"><div>'+bd(KSB[o.st],KSL[o.st])+'</div></span></button>';
@@ -1330,7 +1330,7 @@ function expOrders(){
 }
 function expCust(){var H=["Name","Company","Phone","LINE","ID type","ID number","Documents","KYC status","Decided by","Decided on","Account","Trading limit THB","Customer price THB","Note"];dl("baht-desk-customers.csv",[H].concat(custs().map(function(c){return[c.name,c.company,c.phone,c.line,c.idType,c.idNo,(c.docs||[]).length,KSL[kst(c)],c.kyc&&c.kyc.by||"",c.kyc&&c.kyc.t?dkey(c.kyc.t):"",kycOk(c)?(c.acc==="trade"?"Trade":"Observe"):"",canTrade(c)?c.limit||0:"",c.adj||0,c.note]})).map(function(x){return x.map(csvCell).join(",")}).join("\n"))}
 function expBackup(){dl("baht-desk-backup-"+dkey(Date.now())+".json",JSON.stringify({v:2,at:Date.now(),orders:orders(),customers:custs()}),"application/json")}
-function loadBackup(file){var rd=new FileReader();rd.onload=function(){try{var j=JSON.parse(rd.result),n=0;(j.orders||[]).forEach(function(r){r=normO(r);if(!r)return;var l=orderById(r.id);if(!l||(r.upd||0)>(l.upd||0)){if(l)orders()[orders().indexOf(l)]=r;else orders().push(r);SB.queue("bd_orders",r.id);n++}});(j.customers||[]).forEach(function(c){if(!c||!c.id)return;var l=custById(c.id);if(!l||(c.upd||0)>(l.upd||0)){if(l)custs()[custs().indexOf(l)]=c;else custs().push(c);SB.queue("bd_customers",c.id);n++}});persist();$("bkmsg").textContent="Loaded "+n+" record(s).";renderData()}catch(e){$("bkmsg").textContent="That file is not a Baht Desk backup."}};rd.readAsText(file)}
+function loadBackup(file){var rd=new FileReader();rd.onload=function(){try{var j=JSON.parse(rd.result),n=0;(j.orders||[]).forEach(function(r){r=normO(r);if(!r)return;var l=orderById(r.id);if(!l||(r.upd||0)>(l.upd||0)){if(l)orders()[orders().indexOf(l)]=r;else orders().push(r);SB.queue("bd_orders",r.id);n++}});(j.customers||[]).forEach(function(c){if(!c||!c.id)return;var l=custById(c.id);if(!l||(c.upd||0)>(l.upd||0)){if(l)custs()[custs().indexOf(l)]=c;else custs().push(c);SB.queue("bd_customers",c.id);n++}});persist();$("bkmsg").textContent="Loaded "+n+" record(s).";renderData()}catch(e){$("bkmsg").textContent="That file is not a BAHT Desk backup."}};rd.readAsText(file)}
 function logPage(){
   var h='<h2>Price setting changes</h2>';
   h+=C.audit.length?'<div class="list">'+C.audit.slice(0,100).map(function(a){return '<div class="row"><span><b>'+esc(a.k)+'</b><div class="pg">'+esc(a.t)+' · '+esc(a.who)+'</div></span><span style="text-align:right" class="pg">'+esc(a.o)+' → <b>'+esc(a.n)+'</b></span></div>'}).join("")+'</div>':'<div class="card pg">No changes logged yet. Every change the owner saves in Setting is listed here.</div>';
@@ -1430,7 +1430,7 @@ function regOpen(keep){
   if(md==="resend"&&me.want!=="trade")RG.type="observe";
   var tr=RG.type==="trade",v=function(x){return esc(k[x]||"")},acct=md==="new",basic=md==="new"||md==="finish"||md==="resend"||(md==="upgrade"&&!me.phone);
   var title={new:"ลงทะเบียนลูกค้า · Register",finish:"ส่งข้อมูล · Send details",upgrade:"อัปเกรดเป็นบัญชีซื้อขาย · Upgrade to Trade",resend:"ส่งข้อมูลใหม่ · Send again"}[md];
-  modal('<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="t">'+title+'</div><div class="pg">เฮียอ้วนรวย โลหะกิจ · Baht Desk</div></div><button class="ab" data-close>✕</button></div>'+
+  modal('<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="t">'+title+'</div><div class="pg">เฮียอ้วนรวย โลหะกิจ · BAHT Desk</div></div><button class="ab" data-close>✕</button></div>'+
   (md==="new"||md==="finish"?'<h2 style="margin-top:12px">ประเภทบัญชี · Account type</h2><div class="acct"><button data-rt="observe"'+(tr?'':' aria-pressed="true"')+'><b>บัญชีดูราคา<br>Observe</b><small>ดูราคา ขอใบเสนอราคา ใช้ได้ทันที · Prices and quotes. Open at once.</small></button><button data-rt="trade"'+(tr?' aria-pressed="true"':'')+'><b>บัญชีซื้อขาย<br>Trade</b><small>ซื้อขายได้ ต้องยืนยันตัวตน · Buy and sell. Needs ID check and approval.</small></button></div>':'')+
   (acct&&!tr?'<button class="linebtn" data-line="1" style="margin-top:12px">'+LINE_SVG+'สมัครด้วย LINE · Sign up with LINE</button><div class="ld-or"><span>หรือ · or</span></div>':'')+
   (acct?'<h2 style="margin-top:14px">บัญชี · Account</h2><input id="rg_u" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ชื่อผู้ใช้ · Username *" value="'+v("u")+'"><div class="pg" style="margin-top:2px">4–20 ตัว a–z 0–9 . _ · 4–20 letters, numbers, . or _</div><div class="g2" style="margin:8px 0 0"><input id="rg_pw" type="password" autocomplete="new-password" placeholder="รหัสผ่าน · Password *" value="'+v("pw")+'"><input id="rg_pw2" type="password" autocomplete="new-password" placeholder="ยืนยันรหัสผ่าน · Confirm *" value="'+v("pw2")+'"></div><div class="pg" style="margin-top:2px">อย่างน้อย 8 ตัว · At least 8 characters</div>':'')+
@@ -1523,7 +1523,7 @@ function landCheck(){var el=$("p_land");if(authed()){LANDSHOW=false;if(el)el.rem
   if(!el){el=document.createElement("div");el.id="p_land";document.body.appendChild(el)}document.body.classList.add("gated");landRender()}
 function landRender(){
   var L=LT[LANG],el=$("p_land");if(!el)return;var keepU=$("ld_u")?$("ld_u").value:"";
-  el.innerHTML='<div class="ld"><div class="ld-top"><div class="brand"><span class="logo" role="img" aria-label="Baht Desk"></span><div><h1>Baht Desk</h1><small>powered by เฮียอ้วนรวย โลหะกิจ</small></div></div><div class="seg" role="group" aria-label="Language"><button data-lang="th"'+(LANG==="th"?' aria-pressed="true"':'')+'>ไทย</button><button data-lang="en"'+(LANG==="en"?' aria-pressed="true"':'')+'>EN</button></div></div>'+
+  el.innerHTML='<div class="ld"><div class="ld-top"><div class="brand"><span class="logo" role="img" aria-label="BAHT Desk"></span><div><h1>BAHT Desk</h1><small>powered by เฮียอ้วนรวย โลหะกิจ</small></div></div><div class="seg" role="group" aria-label="Language"><button data-lang="th"'+(LANG==="th"?' aria-pressed="true"':'')+'>ไทย</button><button data-lang="en"'+(LANG==="en"?' aria-pressed="true"':'')+'>EN</button></div></div>'+
   (OPEN_VIEW?'<button class="ab" data-reg="back" style="margin:0 0 12px">'+(LANG==="th"?"← กลับไปดูราคา":"← Back to prices")+'</button>':'')+
   '<div class="card ld-card"><div class="t" style="font-size:20px">'+L.t+'</div><p class="pg" style="margin:4px 0 14px">'+L.s+'</p>'+
   '<label class="pg" for="ld_u">'+L.u+'</label><input id="ld_u" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="'+L.u2+'" value="'+esc(keepU)+'" style="margin:4px 0 10px">'+
@@ -1623,7 +1623,7 @@ function putReqS(q,st,extra){q.st=st;q.upd=Date.now();q.by=actor();Object.assign
 function reqPage(){
   var L=reqs().slice().sort(function(a,b){return(a.st==="new"?0:1)-(b.st==="new"?0:1)||b.ts-a.ts});
   if(!SB.on())return '<div class="card pg">Connect this device (log in with a staff account) to see customer requests.</div>';
-  if(!L.length)return '<div class="card pg">No requests yet. Trade customers send Buy / Sell requests from Baht Desk in LINE.</div>';
+  if(!L.length)return '<div class="card pg">No requests yet. Trade customers send Buy / Sell requests from BAHT Desk in LINE.</div>';
   return '<div class="list">'+L.slice(0,200).map(function(q){var s=RQS[q.st]||RQS.new;return '<button class="orow" data-rqv="'+esc(q.id)+'"><span><b>'+esc(q.name||"Customer")+'</b><span class="pg"> · '+q.id+'</span><div class="pg">'+esc(q.n)+' · '+(q.side==="ask"?"Customer buys":"Customer sells")+' · '+wTxt(q.g)+' · '+stamp(q.ts)+'</div></span><span style="text-align:right"><b>≈฿'+f(q.est,0)+'</b><div>'+bd(s[0],s[1].split(" · ")[1])+'</div></span></button>'}).join("")+'</div>';
 }
 function rqView(id){
@@ -1652,8 +1652,8 @@ function teamPage(){
   if(!TM.users&&!TM.err){teamCall({action:"list"}).then(function(j){TM.users=j.users;deskPage()}).catch(function(e){TM.err=e.message;deskPage()});return '<h2>Team</h2><div class="card pg">Loading…</div>'}
   if(TM.err)return '<h2>Team</h2><div class="card pg dn">'+esc(TM.err)+'</div>';
   var q=TM.q.toLowerCase(),L=TM.users.filter(function(u){return !q||(u.name+" "+u.email).toLowerCase().indexOf(q)>-1}).sort(function(a,b){var o={admin:0,staff:1,client:2};return o[a.role]-o[b.role]||String(a.name).localeCompare(b.name)});
-  return '<h2>Team</h2><p class="pg">Everyone who has entered Baht Desk. Give staff and admins their role here; they then go straight in through LINE.</p><input id="tm_q" type="search" placeholder="Search name" value="'+esc(TM.q)+'" style="margin-bottom:8px"><div class="list">'+L.map(function(u){
-    return '<div class="row"><span style="display:flex;gap:8px;align-items:center">'+(u.picture?'<img src="'+esc(u.picture)+'" alt="" style="width:32px;height:32px;border-radius:50%">':'')+'<span><b>'+esc(u.name||u.email||"(no name)")+'</b><div class="pg">'+esc(u.via==="line"?"LINE":u.via==="username"?"Username":u.email)+(u.last?' · last in '+stamp(u.last):'')+'</div></span></span><select data-tmu="'+esc(u.id)+'"><option value="client"'+(u.role==="client"?" selected":"")+'>Customer</option><option value="staff"'+(u.role==="staff"?" selected":"")+'>Staff</option><option value="admin"'+(u.role==="admin"?" selected":"")+'>Admin</option></select></div>'}).join("")+'</div><p class="pg">A new role applies the next time that person opens Baht Desk.</p>';
+  return '<h2>Team</h2><p class="pg">Everyone who has entered BAHT Desk. Give staff and admins their role here; they then go straight in through LINE.</p><input id="tm_q" type="search" placeholder="Search name" value="'+esc(TM.q)+'" style="margin-bottom:8px"><div class="list">'+L.map(function(u){
+    return '<div class="row"><span style="display:flex;gap:8px;align-items:center">'+(u.picture?'<img src="'+esc(u.picture)+'" alt="" style="width:32px;height:32px;border-radius:50%">':'')+'<span><b>'+esc(u.name||u.email||"(no name)")+'</b><div class="pg">'+esc(u.via==="line"?"LINE":u.via==="username"?"Username":u.email)+(u.last?' · last in '+stamp(u.last):'')+'</div></span></span><select data-tmu="'+esc(u.id)+'"><option value="client"'+(u.role==="client"?" selected":"")+'>Customer</option><option value="staff"'+(u.role==="staff"?" selected":"")+'>Staff</option><option value="admin"'+(u.role==="admin"?" selected":"")+'>Admin</option></select></div>'}).join("")+'</div><p class="pg">A new role applies the next time that person opens BAHT Desk.</p>';
 }
 document.addEventListener("change",async function(e){var u=e.target.getAttribute&&e.target.getAttribute("data-tmu");if(!u)return;var role=e.target.value;e.target.disabled=true;
   try{await teamCall({action:"set",uid:u,role:role});TM.users.forEach(function(x){if(x.id===u)x.role=role})}catch(er){TM.err=er.message}deskPage()});
@@ -1664,7 +1664,7 @@ function fld(l,id,v,sm,type){return '<div class="fld"><div>'+l+(sm?'<small>'+sm+
 function sel(id,on,l,sm,a,b){return '<div class="fld"><div>'+l+'<small>'+sm+'</small></div><select id="'+id+'"><option value="1"'+(on?" selected":"")+'>'+a+'</option><option value="0"'+(on?"":" selected")+'>'+b+'</option></select></div>'}
 function srcSel(){return sel("a_live",C.live,"Gold and silver","From the live market feed","Live feed","Typed by admin")+sel("a_livefx",C.liveFx,"USD/THB","Live: Coinbase rate through the day, ECB daily rate as backup","Live feed","Typed by admin")+sel("a_livecu",C.liveCu,"Copper","Live feed is COMEX futures, not LME","Live feed","Typed by admin (LME)")}
 function setp(){
-  if(!isOwner){$("p_set").innerHTML='<h2>Setting</h2><div class="card pg">Settings are managed by the Baht Desk admin.</div>';return}
+  if(!isOwner){$("p_set").innerHTML='<h2>Setting</h2><div class="card pg">Settings are managed by the BAHT Desk admin.</div>';return}
   var co=C.co||{};
   var h='<h2>Admin settings</h2><div class="card">'+srcSel()+'<p class="pg">Live prices refresh every minute and replace the typed values below. Changes apply when you press Save and publish.</p></div><h2>Spot prices</h2><div class="card">'+fld("USD/THB rate","a_fx",C.fx)+fld("Gold spot (USD/oz)","a_g",C.gold)+fld("Silver spot (USD/oz)","a_s",C.silver)+fld("Copper LME CSP (USD/ton)","a_l",C.lme,'Official cash settlement price from <a href="https://www.lme.com/Metals/Non-ferrous/LME-Copper#Trading+summary" target="_blank" rel="noopener">lme.com</a>. Last entered: '+luTxt()+(luOk()?'':' (expired)'))+'<label class="pg" id="a_lcw" style="display:block;margin-top:8px"><input type="checkbox" id="a_lc"> This LME price is today\'s price (tick when the price is unchanged since the last entry)</label></div>'+
   '<h2>Price safety</h2><div class="card">'+fld("Quote hold time","a_qm",C.qMin,"minutes a quoted price is held before it must be re-priced")+fld("Price jump guard","a_jp",C.jumpPct,"% move in one minute that holds a live price until the next reading confirms it (0 = off)")+sel("a_fxf",C.fxFallback,"When the live USD/THB rate is down","The ECB daily rate can be up to a day old","Allow orders on the daily rate","Pause orders")+'</div>'+
@@ -1675,8 +1675,8 @@ function setp(){
   GR.forEach(function(n,i){h+=fld(n,"a_p"+i,C.cuRel[i],"= "+(CUP[i]<0?"Flat":GR[CUP[i]])+" + this · now "+f(cPx(i),0))});
   h+='<div class="fld"><div>Demo price movement<small>Simulates a 1-minute feed</small></div><select id="a_d"><option value="0">Off</option><option value="1"'+(C.demo?" selected":"")+'>On</option></select></div></div>'+
   '<h2>Compliance and risk</h2><div class="card">'+'<p class="pg" style="margin-top:0">KYC is required for every confirmed order. Staff add the ID and supporting documents and submit; an admin approves or rejects, sets Observe or Trade account and the trading limit (Orders → Customers).</p>'+fld("Hedge warning · gold","a_hg",C.hedgeKg.Gold,"kg net position")+fld("Hedge warning · silver","a_hs",C.hedgeKg.Silver,"kg net position")+fld("Hedge warning · copper","a_hc",C.hedgeKg.Copper,"kg net position")+'</div>'+
-  '<h2>Opening stock (kg)</h2><div class="card"><p class="pg" style="margin-top:0">Stock on hand before orders in Baht Desk. Desk → Position adds what you buy and takes off what you sell.</p>'+allKeys().map(function(k){return fld(esc(prod(k).n),"a_st_"+k,C.stock[k]||0)}).join("")+'</div>'+
-  '<h2>Company details (receipts)</h2><div class="card">'+fld("Company name","a_cn",co.name||"","","text")+fld("Tax ID","a_ct",co.taxId||"","","text")+fld("Branch","a_cb",co.branch||"","","text")+fld("Address","a_ca",co.addr||"","","text")+fld("Phone","a_cp",co.phone||"","","text")+fld("LINE OA link","a_cl",co.line||"","Shown under the price calculator, e.g. https://lin.ee/…","text")+fld("LIFF ID","a_lf",C.liffId||"","From LINE Developers → Baht Desk channel → LIFF. Opens Baht Desk inside LINE","text")+'</div>'+
+  '<h2>Opening stock (kg)</h2><div class="card"><p class="pg" style="margin-top:0">Stock on hand before orders in BAHT Desk. Desk → Position adds what you buy and takes off what you sell.</p>'+allKeys().map(function(k){return fld(esc(prod(k).n),"a_st_"+k,C.stock[k]||0)}).join("")+'</div>'+
+  '<h2>Company details (receipts)</h2><div class="card">'+fld("Company name","a_cn",co.name||"","","text")+fld("Tax ID","a_ct",co.taxId||"","","text")+fld("Branch","a_cb",co.branch||"","","text")+fld("Address","a_ca",co.addr||"","","text")+fld("Phone","a_cp",co.phone||"","","text")+fld("LINE OA link","a_cl",co.line||"","Shown under the price calculator, e.g. https://lin.ee/…","text")+fld("LIFF ID","a_lf",C.liffId||"","From LINE Developers → BAHT Desk channel → LIFF. Opens BAHT Desk inside LINE","text")+'</div>'+
   '<h2>Shared order book (Supabase)</h2><div class="card">'+fld("Project URL","a_su",C.sb.url||"","https://xxxx.supabase.co","text")+fld("Anon key","a_sk",C.sb.key||"","The public anon key. Data is protected by the shop sign-in and row level security","text")+'<p class="pg">Run baht-desk-supabase.sql once in the Supabase SQL editor and create the shop user. Then connect each device in Desk → Shared book.</p></div>'+
   '<h2>LINE price card (เฮียอ้วนรวย OA)</h2><div class="card"><div class="fld"><div>LINE bot token<small>Copy it from the LINE Price Bot sheet, Settings tab, bahtDeskToken. Kept on this device only.</small></div><input id="a_lt" type="password" autocomplete="off" placeholder="'+(lineTok()?"saved on this device":"paste token")+'"></div><p class="pg" id="a_lts">'+(lineTok()?"Connected on this device: Save and publish also updates the LINE card.":"Not connected on this device yet.")+'</p><button class="pri" id="a_ltb" type="button">Save token and send settings now</button></div>'+
   '<h2>Team PINs</h2><div class="card"><div class="fld"><div>Sales PIN<small>4 to 8 digits. Opens Buy-Sell and Orders. Blank = keep</small></div><input id="a_pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="'+(C.pinH?"PIN is set":"not set")+'"></div><div class="fld"><div>Admin PIN<small>Also opens Desk, approves KYC, sets account type and limits, cancels orders. Must differ from the sales PIN</small></div><input id="a_mpin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="'+(C.mpinH?"PIN is set":"not set")+'"></div><p class="pg" style="margin:0">Staff type their name with the PIN, and it is written on every order step.</p></div>'+
