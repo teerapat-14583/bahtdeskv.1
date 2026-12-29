@@ -246,6 +246,32 @@ body.gated .nav{display:none}
 .ld-acc{margin:12px 0 0;padding-left:18px}.ld-acc li{margin:2px 0}
 .linebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:12px;background:#06C755;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
 .linebtn:hover{background:#05b34c}
+
+/* ---- simple layout */
+.app{padding-bottom:132px!important}
+#p_home .hello{font-size:15px;color:#c8d6f3;margin:2px 2px 10px}
+.ps{padding:0;overflow:hidden}
+.ps .hd2{display:grid;grid-template-columns:1fr 104px 104px;gap:6px;padding:11px 14px;font-size:13px;color:#a9bbe0;border-bottom:1px solid rgba(150,195,255,.16)}
+.ps .rw{display:grid;grid-template-columns:1fr 104px 104px;gap:6px;align-items:center;padding:14px;border-bottom:1px solid rgba(150,195,255,.1)}
+.ps .rw:last-child{border-bottom:0}
+.ps b{font-size:16px;font-weight:600;line-height:1.3;display:block}.ps small{display:block;color:#a9bbe0;font-size:12.5px;margin-top:2px}
+.ps .n1,.ps .n2{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;white-space:nowrap}
+.ps .n1{color:#ffc857}.ps .n2{color:#dfe9ff;font-weight:500}
+.ps .hd2 span+span{text-align:right}.ps .hd2 .k{color:#ffc857;font-weight:600}
+.ps.cu .hd2,.ps.cu .rw{grid-template-columns:1fr 130px}.ps.cu .rw{padding:12px 14px}.ps.cu .n1{font-size:19px}
+.wld{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;padding:11px 4px}
+.wld div{text-align:center;padding:0 2px;border-left:1px solid rgba(150,195,255,.14)}.wld div:first-child{border:0}
+.wld small{display:block;font-size:12px;color:#a9bbe0}.wld strong{display:block;font-size:14.5px;margin:2px 0;font-variant-numeric:tabular-nums}.wld .up,.wld .dn,.wld i{font-size:12px;font-style:normal}
+.lnk{text-align:center;margin:18px 0 4px;font-size:14px;color:#a9bbe0}.lnk a{color:#9cc4ff;font-weight:600;padding:12px 6px;display:inline-block}
+#cta{display:none}body.gated #cta{display:block}
+#cta{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(5,14,36,.96);border-top:1px solid rgba(150,195,255,.22);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+#cta div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.55fr 1fr;gap:10px}
+#cta a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;white-space:nowrap}
+#cta .a{background:#06A94B}#cta .b{background:#1c62d6}
+#cta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{min-height:142px!important;padding-top:46px!important}.hero{width:43%!important;background-size:cover!important;background-position:18% 40%!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+@media(max-width:374px){.ps .hd2,.ps .rw{grid-template-columns:minmax(0,1fr) 78px 78px;gap:5px;padding-left:11px;padding-right:11px}.ps .n1,.ps .n2{font-size:15px}.ps b{font-size:14.5px}.ps .hd2{font-size:12px}#cta div{gap:8px}#cta a{font-size:14.5px;gap:6px}}
+.wrow{grid-template-columns:1fr 128px!important}#cu{min-width:128px}
 </style>
 </head>
 <body>
@@ -267,6 +293,7 @@ body.gated .nav{display:none}
 <button data-p="desk"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"></path><path d="M7 16v-3M11 16v-6M15 16v-4M19 16V7"></path><path d="M5 11l5-4 4 3 6-5"></path></svg><span>หลังร้าน<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="display: none;"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span></button>
 <button data-p="set"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>ตั้งค่า</span></button>
 </div></nav>
+<div id="cta"><div><a class="a" href="https://line.me/R/oaMessage/%40335wkbbd/?%E0%B8%82%E0%B8%AD%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B9%80%E0%B8%AE%E0%B8%B5%E0%B8%A2%E0%B8%95%E0%B8%B5%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>ส่งรูปให้เฮียตีราคา</a><a class="b" href="tel:0956351788"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 13 3 5c0-1 1-2 2-2z"/></svg>โทรหาเฮีย</a></div></div>
 <script type="application/json" id="cfg">{"fx":33.7569,"gold":3996.9,"silver":54.05,"lme":14555,"luT":1793376780000,"luBy":"Teerapat","gBid":3.5,"gAsk":1.5,"gAdd":1750,"gDed":3500,"oDed":5,"gta":{"bb":63900,"bo":64100,"oo":64900,"tax":62625.96,"at":"25/10/2569 09:00 (round 1)"},"anc":{"s":3996.9,"fx":33.7569},"oB":0,"oA":0,"sB":0,"sAdd":120,"demo":false,"at":"17 Nov, 18:11","hist":[{"t":"17 Nov, 18:11","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"17 Nov, 17:15","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"17 Nov, 17:10","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"17 Nov, 17:03","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"17 Nov, 16:57","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"16 Nov, 18:46","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"16 Nov, 15:46","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"16 Nov, 14:33","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4335753.11,"go":4339253.11,"sb":59210.9,"so":63355.66},{"t":"16 Nov, 11:53","g":3996.9,"s":54.05,"fx":33.7569,"l":14555,"gb":4336753.11,"go":4339253.11,"sb":58660.9,"so":58760.9}],"prem":[-20,-30,-35,-40,-45,-30,-45,-70,-70],"cuRel":[-20,-10,-5,-5,-5,-10,-15,-25,-50],"sBar":150,"sSpr":1500,"vat":7,"tDays":3,"rDays":5,"live":true,"liveFx":true,"liveCu":false,"pinH":"638745eee563b26cccb1b85203c37202dee56342e71c81bab52a8287f8fb12e0","pinS":"34f452cf3e2bd6ea","sb":{"url":"https://vjualhfnguaffahekuhx.supabase.co","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqdWFsaGZuZ3VhZmZhaGVrdWh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNDc5MDgsImV4cCI6MjEwODYyMzkwOH0.TfSiacm97r_jBo49shggaAMqyda1EMWNmRBr0Oj7CGE"},"qMin":5,"fxFallback":false,"jumpPct":3,"hedgeKg":{"Gold":0.1,"Silver":1,"Copper":200},"stock":{},"co":{"name":"เฮียอ้วนรวย โลหะกิจ","taxId":"","branch":"สำนักงานใหญ่","addr":"","phone":"","line":""},"audit":[{"t":"17 Nov, 18:11","who":"admin","k":"Admin PIN","o":"…","n":"changed"},{"t":"17 Nov, 18:11","who":"admin","k":"Sales PIN","o":"…","n":"changed"},{"t":"17 Nov, 17:15","who":"admin","k":"Admin PIN","o":"…","n":"changed"},{"t":"17 Nov, 17:15","who":"admin","k":"Sales PIN","o":"…","n":"changed"},{"t":"17 Nov, 17:10","who":"admin","k":"Admin PIN","o":"…","n":"changed"},{"t":"17 Nov, 17:03","who":"admin","k":"Hedge limits kg","o":"{\"Gold\":5,\"Silver\":200,\"Copper\":5000}","n":"{\"Gold\":0.1,\"Silver\":1,\"Copper\":200}"},{"t":"17 Nov, 17:03","who":"admin","k":"Copper live","o":"off","n":"on"},{"t":"17 Nov, 16:57","who":"Teerapat","k":"Admin PIN","o":"…","n":"changed"},{"t":"17 Nov, 16:57","who":"Teerapat","k":"Sales PIN","o":"…","n":"changed"}],"mpinH":"08fdf066a765a2bc917181adb5e9cebb310e2b9ec86f14759556a7961a214b1f","mpinS":"fd91c43904661409","liffId":"2012661425-8EHnF08m"}</script>
 <script>
 /*
@@ -920,7 +947,7 @@ function chart(){
 }
 
 // ---- Price calculator (for customers): estimate only, the shop confirms after weighing and purity testing
-var CA={k:"g99",side:"bid",u:"g",w:"",pur:"96.5"};
+var CA={k:"bar",side:"bid",u:"baht",w:"",pur:"96.5"};
 function calcOpts(){return PL.map(function(x){return '<option value="'+x[0]+'">'+PTH[x[0]]+'</option>'}).join("")+'<option value="xg">เศษทอง คิดตามเปอร์เซ็นต์</option><option value="xs">เศษเงิน คิดตามเปอร์เซ็นต์</option>'+GR.map(function(n,i){return '<option value="c'+i+'">'+n+'</option>'}).join("")}
 function calcVal(){
   var p=P(),k=CA.k,scrap=k==="xg"||k==="xs",cu=k.charAt(0)==="c",side=(scrap||cu)?"bid":CA.side;
@@ -950,19 +977,19 @@ function calcPaint(){
 function home(){
   var p=P();
   tick();
-  var h='<div class="spots">'+spotH("g","mic-g","ทองคำโลก","(XAU/USD)",f(C.gold,2),"ดอลลาร์ / ออนซ์",dayChg(C.gold,DAY.g,"เทียบราคาตี 4"),"")+spotH("s","mic-s","เงินโลก","(XAG/USD)",f(C.silver,2),"ดอลลาร์ / ออนซ์",dayChg(C.silver,DAY.s,"เทียบราคาตี 4"),"")+spotH("c","mic-c","ทองแดงโลก","("+(C.liveCu?"COMEX":"LME")+")",f(C.lme,2),"ดอลลาร์ / ตัน",(C.liveCu?"&nbsp;":dayChg(C.lme,cuRef(),"เทียบราคาปิด LME ครั้งก่อน")),"")+spotH("f","mic-f","ค่าเงินบาท","",f(C.fx,4),"บาท / ดอลลาร์",'<span class="pg" style="color:#c8d6f3">'+fxTxt()+'</span>',"",'<span class="temple" aria-hidden="true"></span>')+'</div>'+
-  '<div class="fx"><span>'+(C.liveCu?'ทองแดง: ราคาตลาด COMEX':'ทองแดง: ราคาปิด LME '+luTh()+(luOk()?'':' · เกิน 24 ชม. พักรับออเดอร์'))+'</span><span'+(demoOn()?'':' hidden')+'>อัปเดตอีก <b id="cd">'+left+'</b> วินาที</span></div>'+
-  (feedOk()||!LIVE.t?'':'<div class="warn">'+gateMsg()+' ราคาที่เห็นเป็นราคาล่าสุดก่อนขัดข้อง</div>')+
-  '<div class="tabs" style="margin-top:16px"><button data-h="gold">'+bars("#ffe08a","#e0a92e","#a8741a")+'ทองคำ</button><button data-h="silver">'+bars("#f2f5fb","#b9c3d6","#7f8aa0")+'เงิน</button><button data-h="copper">'+bars("#ffc29a","#e07a3e","#a14d22")+'ทองแดง</button></div>';
-  if(HT==="copper")h+='<p class="foot">ราคารับซื้อ ต่อ 1 กิโลกรัม</p>';
-  if(HT==="gold")h+=bb("ทองคำ 99.99%","บาท / กก.",p.g99,"","gold_kg")+bb("ทองคำแท่ง 96.5%","บาท / บาททอง",p.bar,"","gold_baht")+bb("ทองรูปพรรณ 96.5%","บาท / บาททอง",p.orn,"","gold_orn");
-  else if(HT==="silver")h+=bb("เงินแท่ง 99.99%","บาท / กก. · ขายออกรวม VAT "+C.vat+"%",p.s99,"","silver_kg")+bb("เม็ดเงิน 99.99%","บาท / กก.",p.sgr,"","silver_grain")+bb("เงิน 92.5%","บาท / กก.",p.s925,"","silver_925")+'<p class="foot">เงินแท่ง: ราคารับซื้อไม่รวม VAT ราคาขายออกรวม VAT '+C.vat+'% แล้ว</p>';
-  else{h+='<div class="list">';
-    GR.forEach(function(n,i){h+='<div class="row"><span>'+n+'</span><b>'+f(cPx(i),0)+' <span class="pg">บาท/กก.</span></b></div>'});h+='</div>'}
+  function rw(n,u,x){return '<div class="rw"><div><b>'+n+'</b><small>'+u+'</small></div><div class="n1">'+f(x.b,0)+'</div><div class="n2">'+f(x.o,0)+'</div></div>'}
+  var TOP='<div class="hd2"><span></span><span class="k">เฮียรับซื้อ</span><span>เฮียขายออก</span></div>';
+  var h='<p class="hello">ราคาวันนี้ หน่วยเป็นบาท</p>'+(feedOk()||!LIVE.t?'':'<div class="warn">'+gateMsg()+'</div>')+
+  '<div class="tabs"><button data-h="gold">'+bars("#ffe08a","#e0a92e","#a8741a")+'ทองคำ</button><button data-h="silver">'+bars("#f2f5fb","#b9c3d6","#7f8aa0")+'เงิน</button><button data-h="copper">'+bars("#ffc29a","#e07a3e","#a14d22")+'ทองแดง</button></div>';
+  if(HT==="gold")h+='<div class="card ps">'+TOP+rw("ทองคำแท่ง 96.5%","ต่อ 1 บาททอง",p.bar)+rw("ทองรูปพรรณ 96.5%","ต่อ 1 บาททอง",p.orn)+rw("ทองคำ 99.99%","ต่อ 1 กิโล",p.g99)+'</div>';
+  else if(HT==="silver")h+='<div class="card ps">'+TOP+rw("เงินแท่ง 99.99%","ต่อ 1 กิโล · ขายรวม VAT",p.s99)+rw("เม็ดเงิน 99.99%","ต่อ 1 กิโล",p.sgr)+rw("เงิน 92.5%","ต่อ 1 กิโล",p.s925)+'</div>';
+  else h+='<div class="card ps cu"><div class="hd2"><span></span><span class="k">เฮียรับซื้อ / กิโล</span></div>'+GR.map(function(n,i){return '<div class="rw"><b>'+n+'</b><div class="n1">'+f(cPx(i),0)+'</div></div>'}).join("")+'</div>';
+  function pc(v,q){if(!(q>0&&v>0))return '<i>&nbsp;</i>';var d=(v-q)/q*100;return '<span class="'+(d>=0?"up":"dn")+'">'+(d>=0?"▲ ":"▼ ")+f(Math.abs(d),2)+'%</span>'}
+  h+='<div class="card wld"><div><small>ทองโลก</small><strong>'+f(C.gold,0)+'</strong>'+pc(C.gold,DAY.g)+'</div><div><small>เงินโลก</small><strong>'+f(C.silver,2)+'</strong>'+pc(C.silver,DAY.s)+'</div><div><small>ทองแดงโลก</small><strong>'+f(C.lme,0)+'</strong>'+pc(C.lme,cuRef())+'</div><div><small>ดอลลาร์</small><strong>'+f(C.fx,2)+'</strong><i style="color:#a9bbe0">บาท</i></div></div>';
   if(SHOW_CHART)h+=chart();
   var keep=document.activeElement&&document.activeElement.id;
   h+=calcBox();
-  h+=regCard()+reqCard();
+  h+=CL.s?regCard()+reqCard():'<p class="lnk">ลูกค้าประจำ <a href="#" data-reg="login">เข้าสู่ระบบ / สมัคร</a></p>';
   $("p_home").innerHTML=h;
   $("cp").value=CA.k;$("cu").value=CA.u;calcPaint();rqPaint();
   if(keep==="cw"||keep==="cpur"){var e=$(keep);if(e){e.focus();var v=e.value;e.value="";e.value=v}}
@@ -970,7 +997,7 @@ function home(){
 }
 $("p_home").addEventListener("click",function(e){
   var b=e.target.closest("[data-h],[data-cr],[data-cs]");if(!b)return;
-  if(b.hasAttribute("data-h")){HT=b.getAttribute("data-h");home()}
+  if(b.hasAttribute("data-h")){HT=b.getAttribute("data-h");CA.k={gold:"bar",silver:"s99",copper:"c0"}[HT];CA.u=HT==="gold"?"baht":"kg";home()}
   else if(b.hasAttribute("data-cr")){CR=+b.getAttribute("data-cr");home()}
   else{CA.side=b.getAttribute("data-cs");home()}
 });
