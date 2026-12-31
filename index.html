@@ -596,7 +596,7 @@ var D={fx:33.7569,gold:3996.9,silver:54.05,lme:14336.95,gBid:3.5,gAsk:1.5,gAdd:1
   audit:[]};
 for(var k in D)if(C[k]==null)C[k]=D[k];
 C.prem=cuChain(C.cuRel);
-var who="admin",prev={gold:C.gold,silver:C.silver,lme:C.lme},page="home",left=60,isOwner=false,HT="gold";
+var who="admin",prev={gold:C.gold,silver:C.silver,lme:C.lme},page="home",left=60,isOwner=false,HT="copper";
 function $(i){return document.getElementById(i)}
 function f(n,d){n=+n;if(!isFinite(n))n=0;return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function N(x){return parseFloat(x)}
@@ -947,7 +947,7 @@ function chart(){
 }
 
 // ---- Price calculator (for customers): estimate only, the shop confirms after weighing and purity testing
-var CA={k:"bar",side:"bid",u:"baht",w:"",pur:"96.5"};
+var CA={k:"c0",side:"bid",u:"kg",w:"",pur:"96.5"};
 function calcOpts(){return PL.map(function(x){return '<option value="'+x[0]+'">'+PTH[x[0]]+'</option>'}).join("")+'<option value="xg">เศษทอง คิดตามเปอร์เซ็นต์</option><option value="xs">เศษเงิน คิดตามเปอร์เซ็นต์</option>'+GR.map(function(n,i){return '<option value="c'+i+'">'+n+'</option>'}).join("")}
 function calcVal(){
   var p=P(),k=CA.k,scrap=k==="xg"||k==="xs",cu=k.charAt(0)==="c",side=(scrap||cu)?"bid":CA.side;
